@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+credentials.json
+secrets/
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Logs
+logs/
+*.log
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Models
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Cache
+.cache/
+huggingface_cache/
+
+# Medical data - temporary rules before DVC setup
+data/raw/fr/*
+!data/raw/fr/.gitkeep
+
+data/raw/en/*
+!data/raw/en/.gitkeep
+
+data/raw/ar/*
+!data/raw/ar/.gitkeep
+
+data/processed/*
+!data/processed/.gitkeep
+
+data/nlp/*
+!data/nlp/.gitkeep
+
+data/evaluation/*
+!data/evaluation/.gitkeep
+
+# Generated artifacts
+artifacts/nlp/*
+!artifacts/nlp/.gitkeep
+
+artifacts/vectorstore/*
+!artifacts/vectorstore/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
