@@ -1,1 +1,59 @@
+<<<<<<< HEAD
 requests==2.34.2
+=======
+# ========================================
+# ChatBotHealthCare - ENSA Fes ISDIA
+# Python 3.11 recommended
+# ========================================
+
+# --- Common utilities ---
+numpy
+pandas
+PyYAML
+python-dotenv
+requests
+tqdm
+
+# --- Farah & Aya: Data collection and preparation ---
+beautifulsoup4
+lxml
+pypdf
+
+# --- Abdo & Douae: RAG and Information Retrieval ---
+sentence-transformers
+chromadb
+rank-bm25
+scikit-learn
+
+# --- Doha & Maroua: NLP, Intent Classification, NER ---
+torch
+transformers
+datasets
+evaluate
+seqeval
+accelerate
+sentencepiece
+
+# --- Aicha & Abderrahmane: LLM and Backend ---
+google-genai
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+
+# --- Smail & Abdelhafid: Frontend and MLOps ---
+streamlit
+plotly
+mlflow
+dvc
+prometheus-client
+
+# --- Visualization and experiments ---
+matplotlib
+seaborn
+ipykernel
+
+# --- Testing ---
+pytest
+pytest-cov
+>>>>>>> 324071d (chore: add shared project dependencies)
