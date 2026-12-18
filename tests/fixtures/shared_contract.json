@@ -1,0 +1,65 @@
+{
+  "fixture_notice": "FICTIONAL TEST DATA ONLY. Never use as medical evidence.",
+  "documents": [
+    {
+      "doc_id": "mock_fr_001",
+      "title": "Document fictif français",
+      "language": "fr",
+      "content": "Passage fictif réservé aux tests de structure.",
+      "source": "MOCK",
+      "url": "https://example.invalid/mock/fr",
+      "category": "test",
+      "updated_at": null,
+      "retrieved_at": "2026-12-18"
+    },
+    {
+      "doc_id": "mock_en_001",
+      "title": "Fictional English document",
+      "language": "en",
+      "content": "Fictional passage for schema tests only.",
+      "source": "MOCK",
+      "url": "https://example.invalid/mock/en",
+      "category": "test",
+      "updated_at": null,
+      "retrieved_at": "2026-12-18"
+    },
+    {
+      "doc_id": "mock_ar_001",
+      "title": "وثيقة اختبار خيالية",
+      "language": "ar",
+      "content": "نص خيالي لاختبار بنية البيانات فقط.",
+      "source": "MOCK",
+      "url": "https://example.invalid/mock/ar",
+      "category": "test",
+      "updated_at": null,
+      "retrieved_at": "2026-12-18"
+    }
+  ],
+  "retrieval_queries": [
+    {"query_id": "mock_q_fr", "question": "Question fictive de test ?", "language": "fr", "relevant_doc_ids": ["mock_fr_001"], "split": "validation"},
+    {"query_id": "mock_q_en", "question": "Fictional test question?", "language": "en", "relevant_doc_ids": ["mock_en_001"], "split": "test"},
+    {"query_id": "mock_q_ar", "question": "سؤال اختباري خيالي؟", "language": "ar", "relevant_doc_ids": [], "split": "validation"}
+  ],
+  "passages": [
+    {"chunk_id": "mock_fr_001_000", "doc_id": "mock_fr_001", "content": "Passage fictif réservé aux tests de structure.", "title": "Document fictif français", "source": "MOCK", "url": "https://example.invalid/mock/fr", "language": "fr", "score": 0.82}
+  ],
+  "nlp": {
+    "original_text": "Bonjour",
+    "normalized_text": "bonjour",
+    "language": "fr",
+    "intent": "greeting",
+    "intent_confidence": 0.9,
+    "entities": []
+  },
+  "chat_request": {"message": "Bonjour", "session_id": "mock_session", "language": "fr"},
+  "chat_response": {
+    "session_id": "mock_session",
+    "answer": "Bonjour.",
+    "language": "fr",
+    "intent": "greeting",
+    "sources": [],
+    "status": "answered",
+    "model": null,
+    "response_time_ms": 0.0
+  }
+}
