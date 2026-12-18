@@ -1,5 +1,4 @@
 requests==2.34.2
-=======
 # ========================================
 # ChatBotHealthCare - ENSA Fes ISDIA
 # Python 3.11 recommended
@@ -55,4 +54,5 @@ ipykernel
 # --- Testing ---
 pytest
 pytest-cov
->>>>>>> 324071d (chore: add shared project dependencies)
+=======
+>>>>>>> ea49542 (feat(config): centralize LLM and RAG settings)

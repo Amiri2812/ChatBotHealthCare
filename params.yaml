@@ -1,0 +1,11 @@
+generation:
+  temperature: 0.2
+  max_output_tokens: 512
+
+context:
+  max_characters: 12000
+  max_history_messages: 6
+
+chunking:
+  size_tokens: 256
+  overlap_tokens: 48

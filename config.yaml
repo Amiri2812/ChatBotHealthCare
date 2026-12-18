@@ -1,0 +1,23 @@
+project:
+  name: ChatBotHealthCare
+  languages: [fr, en, ar]
+
+llm:
+  provider: gemini
+  allow_external: false
+  gemini:
+    model: gemini-2.5-flash
+    timeout_seconds: 60
+  medgemma:
+    model: google/medgemma-4b-it
+    device: auto
+    local_files_only: false
+
+rag:
+  corpus_path: data/processed/medical_corpus.jsonl
+  evaluation_path: data/evaluation/retrieval_test.jsonl
+  vectorstore_path: artifacts/vectorstore
+  embedding_model: intfloat/multilingual-e5-small
+  comparison_embedding_model: BAAI/bge-m3
+  top_k: 5
+  max_top_k: 10
