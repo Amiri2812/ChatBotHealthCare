@@ -1,49 +1,125 @@
-# Registre des Sources de Données Médicales — ChatBotHealthCare (S1)
+# Medical Data Sources — ChatBotHealthCare
 
-**Responsables :** Farah & Aya (ENSA Fès — ISDIA)
-**Langues cibles :** Français (`fr`), Anglais (`en`), Arabe (`ar`)
-**Dernière mise à jour :** 2026-12-18
+## Owners
 
-## 1. Principes de sélection et confidentialité
-- **Zéro donnée personnelle (PII) :** Aucun dossier patient, aucune donnée hospitalière brute.
-- **Sources officielles uniquement :** Organismes publics de santé, organisations internationales et encyclopédies médicales publiques.
-- **Formats privilégiés :** XML, JSON, CSV et PDF multi-sujets avant tout recours au HTML.
-- **Traçabilité :** Chaque document extrait conservera `source`, `url`, `updated_at` (si disponible) et `retrieved_at`.
+- Farah
+- Aya
 
----
+## Project scope
 
-## 2. Sources retenues par langue
+Academic multilingual healthcare information assistant.
 
-### Anglais (`en`)
-| Source | Type / Format | URL officielle | Licence / Réutilisation | Usage prévu |
-|---|---|---|---|---|
-| **MedlinePlus Health Topics (XML)** | XML structuré (multi-maladies) | https://medlineplus.gov/xml.html | Domaine public (U.S. National Library of Medicine) — réutilisation autorisée avec citation | Corpus RAG principal (`en`) |
-| **WHO Fact Sheets (EN)** | HTML / PDF | https://www.who.int/news-room/fact-sheets | Réutilisation académique/non commerciale avec mention de la source (OMS) | Maladies courantes, prévention, causes |
-| **MedlinePlus Connect / API** | JSON / XML | https://medlineplus.gov/webservices.html | Domaine public (NLM) | Complément structuré si nécessaire |
+Supported languages: French (fr), English (en), Arabic (ar).
 
-### Français (`fr`)
-| Source | Type / Format | URL officielle | Licence / Réutilisation | Usage prévu |
-|---|---|---|---|---|
-| **OMS — Aide-mémoire (FR)** | HTML / PDF | https://www.who.int/fr/news-room/fact-sheets | Réutilisation académique/non commerciale avec mention de la source (OMS) | Corpus RAG (`fr`) aligné avec `en`/`ar` |
-| **Ameli — Santé (Assurance Maladie)** | HTML (fiches grand public) | https://www.ameli.fr/assure/sante | Information publique — vérifier les conditions d'utilisation ; pas de scraping agressif | Maladies courantes, symptômes, prévention |
-| **Haute Autorité de Santé (HAS)** | PDF / Guides publics | https://www.has-sante.fr/ | Contenus publics — réutilisation avec citation de la source | Fiches synthétiques et recommandations |
+## 1. MedlinePlus
 
-### Arabe (`ar`)
-| Source | Type / Format | URL officielle | Licence / Réutilisation | Usage prévu |
-|---|---|---|---|---|
-| **OMS — صحائف الوقائع (AR)** | HTML / PDF | https://www.who.int/ar/news-room/fact-sheets | Réutilisation académique/non commerciale avec mention de la source (OMS) | Corpus RAG principal (`ar`) aligné avec `en`/`fr` |
-| **MedlinePlus en espagnol/autres (note)** | — | — | Non disponible en arabe | — |
-| **Guides publics OMS Méditerranée orientale (EMRO)** | PDF / HTML | https://www.emro.who.int/ar/ | Réutilisation académique avec mention de la source | Complément multilingue en arabe |
+- Publisher: National Library of Medicine (NLM)
+- Format: XML
+- Target language: en
+- Source: https://medlineplus.gov/xml.html
+- Reuse policy:
+  https://medlineplus.gov/about/using/usingcontent/
+- Rights: public domain health topic summaries only
+- Status: collected
 
----
+The XML snapshot contains English and Spanish topics.
+Only English topics will be extracted.
 
-## 3. Avantage stratégique pour le projet
-Les **Aide-mémoire de l'OMS (`fact-sheets`)** couvrent les mêmes maladies (diabète, hypertension, asthme, grippe, maladies cardiovasculaires, etc.) dans les **trois langues (`fr`, `en`, `ar`)**. Cela permet :
-1. Un corpus RAG équilibré entre les 3 langues.
-2. Une création beaucoup plus propre de `group_id` pour l'évaluation multilingue sans *data leakage*.
+Copyrighted encyclopedia articles, drug monographs
+and third-party content must be excluded.
 
----
+## 2. CDC Stacks
 
-## 4. Limites connues et éthique
-- Le chatbot fournit uniquement de l'**information médicale générale** et ne remplace pas un diagnostic ni une prescription médicale.
-- Les informations thérapeutiques et médicamenteuses varient selon les pays et évoluent dans le temps (`updated_at` sera suivi dès que disponible).
+- Publisher: Centers for Disease Control and Prevention
+- Format: PDF
+- Target languages: fr, ar
+- Rights: Public Domain according to selected notices
+- Reuse policy:
+  https://www.cdc.gov/other/agencymaterials.html
+- Status: collected
+
+### French documents
+
+| Topic | Source URL |
+|---|---|
+| Asthma | https://stacks.cdc.gov/view/cdc/142067 |
+| Hepatitis B | https://stacks.cdc.gov/view/cdc/82548 |
+| Influenza vaccine | https://stacks.cdc.gov/view/cdc/120364 |
+
+### Arabic documents
+
+| Topic | Source URL |
+|---|---|
+| Asthma | https://stacks.cdc.gov/view/cdc/142059 |
+| Hepatitis B | https://stacks.cdc.gov/view/cdc/82549 |
+| Influenza vaccine | https://stacks.cdc.gov/view/cdc/110080 |
+
+Historical documents must be reviewed for medical
+currency before inclusion in the final corpus.
+
+## 3. Additional candidate sources
+
+### World Health Organization (WHO)
+
+- Languages: fr, en, ar
+- Policy: https://www.who.int/about/policies/publishing/copyright
+- Status: pending document-level review
+
+Only publications with compatible reuse rights
+will be included. Do not assume that all WHO
+web pages have a Creative Commons license.
+
+### Haute Autorite de Sante (HAS)
+
+- Language: fr
+- Policy:
+  https://www.has-sante.fr/jcms/c_518191/fr/mentions-legales
+- Status: pending document-level review
+
+Preserve the original meaning, attribution and
+update dates. Exclude unauthorized third-party content.
+
+### Ameli
+
+- Language: fr
+- Status: excluded without appropriate authorization
+
+## 4. Collection pilot
+
+| Language | Raw files |
+|---|---:|
+| English | 1 XML |
+| French | 3 PDF |
+| Arabic | 3 PDF |
+| Total | 7 |
+
+Retrieval date: 2026-12-18.
+
+The number of raw files is different from the final
+number of extracted medical documents.
+
+## 5. Reproducibility
+
+Collection script:
+
+src/data/collect.py
+
+Generated manifest:
+
+data/processed/collection_manifest.jsonl
+
+The manifest records source URLs, language, rights,
+retrieval dates, file sizes and SHA-256 checksums.
+
+Collection is idempotent and rejects checksum
+mismatches or incompatible manifest changes.
+
+DVC versioning will be coordinated with the MLOps team.
+
+## 6. Privacy and safety
+
+- No patient records or personal identifiers.
+- No fabricated medical sources or metadata.
+- No personalized diagnoses or prescriptions.
+- Review medical currency and geographic relevance.
+- Preserve original medical meaning during extraction.
