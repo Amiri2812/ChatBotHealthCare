@@ -79,4 +79,4 @@ artifacts/vectorstore/*
 
 # OS
 .DS_Store
-Thumbs.db
+Thumbs.dbmlflow_data/
