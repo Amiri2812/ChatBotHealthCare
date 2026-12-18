@@ -54,5 +54,3 @@ ipykernel
 # --- Testing ---
 pytest
 pytest-cov
-=======
->>>>>>> ea49542 (feat(config): centralize LLM and RAG settings)
