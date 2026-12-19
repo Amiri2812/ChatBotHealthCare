@@ -33,7 +33,7 @@ accelerate
 sentencepiece
 
 # --- Aicha & Abderrahmane: LLM and Backend ---
-google-genai
+google-genai==3.12.0
 fastapi
 uvicorn[standard]
 pydantic
