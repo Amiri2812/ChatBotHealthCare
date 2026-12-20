@@ -30,7 +30,7 @@ class PipelineTests(unittest.TestCase):
         self.analyzer = Mock(return_value=analysis())
         self.retriever = Mock(return_value=[passage()])
         self.client = Mock()
-        self.client.generate.return_value = "Information générale [doc_001_0]."
+        self.client.generate.return_value = "Cette réponse est une information de test [doc_001_0]."
         self.factory = Mock(return_value=self.client)
 
     def pipeline(self, **kwargs):
@@ -143,7 +143,7 @@ class PipelineTests(unittest.TestCase):
     def test_only_cited_documents_returned_and_deduplicated(self):
         self.retriever.return_value = [passage(), passage("doc_001_1"),
                                       passage("doc_002_0", "doc_002")]
-        self.client.generate.return_value = "Test [doc_001_0] [doc_001_1]."
+        self.client.generate.return_value = "Voici une réponse de test [doc_001_0] [doc_001_1]."
         result = self.pipeline().generate("Information sur le diabète", "s")
         self.assertEqual([s["doc_id"] for s in result["sources"]], ["doc_001"])
 

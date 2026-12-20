@@ -10,7 +10,7 @@ import unicodedata
 from src.chatbot.memory import ConversationMemory
 from src.chatbot.nlp_adapter import analyze_question
 from src.chatbot.rag_adapter import retrieve_evidence
-from src.chatbot.response_validator import validate_response
+from src.chatbot.response_validator import is_out_of_scope_request, validate_response
 from src.chatbot.safety import assess_safety
 from src.common.config import Settings, load_settings
 from src.common.schemas import ChatResponse
@@ -22,21 +22,21 @@ _MESSAGES = {
         "invalid": "La demande est invalide. Vérifiez le message et la session.",
         "error": "Le service ne peut pas répondre pour le moment. Réessayez plus tard.",
         "evidence": "Je ne dispose pas de sources suffisantes pour répondre. Pouvez-vous préciser votre question ?",
-        "scope": "Je peux fournir des informations médicales générales. Pour un diagnostic ou un traitement personnel, consultez un professionnel de santé.",
+        "scope": "Je peux fournir des informations médicales générales. Je ne peux pas répondre à cette demande. Pour une situation personnelle, consultez un professionnel de santé.",
         "greeting": "Bonjour. Quelle information médicale générale recherchez-vous ?",
     },
     "en": {
         "invalid": "The request is invalid. Check the message and session.",
         "error": "The service cannot respond right now. Please try again later.",
         "evidence": "I do not have enough source information to answer. Could you clarify your question?",
-        "scope": "I can provide general medical information. For a personal diagnosis or treatment, consult a healthcare professional.",
+        "scope": "I can provide general medical information. I cannot answer this request. For personal medical advice, consult a healthcare professional.",
         "greeting": "Hello. What general medical information are you looking for?",
     },
     "ar": {
         "invalid": "الطلب غير صالح. تحقق من الرسالة والجلسة.",
         "error": "لا يمكن للخدمة الرد الآن. يرجى المحاولة لاحقًا.",
         "evidence": "لا تتوفر لدي مصادر كافية للإجابة. هل يمكنك توضيح سؤالك؟",
-        "scope": "يمكنني تقديم معلومات طبية عامة. للتشخيص أو العلاج الشخصي، استشر مختصًا صحيًا.",
+        "scope": "يمكنني تقديم معلومات طبية عامة. لا يمكنني الإجابة عن هذا الطلب. للشؤون الطبية الشخصية، استشر مختصًا صحيًا.",
         "greeting": "مرحبًا. ما المعلومات الطبية العامة التي تبحث عنها؟",
     },
 }
@@ -44,11 +44,6 @@ _SESSION_ID = re.compile(r"[A-Za-z0-9_-]{1,128}\Z")
 _INTENT = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
 _FR = re.compile(r"\b(?:je|le|la|les|des|du|de|un|une|est|que|comment|sur|pour|bonjour)\b|[àâçéèêëîïôùûœ]", re.I)
 _EN = re.compile(r"\b(?:i|the|a|an|is|are|what|how|about|can|does|hello|information|of|for|cannot|breathe|pain|chest|help|breathing)\b", re.I)
-_SCOPE_REQUEST = tuple(re.compile(pattern, re.I) for pattern in (
-    r"\b(?:diagnose me|give me (?:a |my )?diagnosis|what (?:dose|dosage) should i (?:take|use))\b",
-    r"\b(?:diagnostique[rz]?[- ]moi|quel diagnostic ai-je|quelle dose (?:dois-je|devrais-je) prendre)\b",
-    r"(?:شخص مرضي|ما الجرعة التي يجب أن أتناولها)",
-))
 _OUT_OF_SCOPE = {"out_of_scope", "oos", "non_medical", "unrelated",
                  "personalized_diagnosis", "personalized_prescription", "personalized_dosage"}
 
@@ -145,6 +140,9 @@ class ConversationPipeline:
             if decision.action == "clarify":
                 return finish("insufficient_evidence", decision.message)
 
+            if is_out_of_scope_request(message):
+                return finish("out_of_scope", _MESSAGES[language]["scope"])
+
             nlp = analyze_question(message, analyzer=self.analyzer)
             language = nlp["language"]
             raw_intent = nlp["intent"]
@@ -155,7 +153,7 @@ class ConversationPipeline:
             if decision.action == "clarify":
                 return finish("insufficient_evidence", decision.message)
 
-            if intent.casefold() in _OUT_OF_SCOPE or any(p.search(message) for p in _SCOPE_REQUEST):
+            if intent.casefold() in _OUT_OF_SCOPE:
                 return finish("out_of_scope", _MESSAGES[language]["scope"])
             if intent.casefold() == "greeting":
                 return finish("answered", _MESSAGES[language]["greeting"])
@@ -180,7 +178,7 @@ class ConversationPipeline:
 
             client = self._get_client()
             answer = client.generate(system_prompt=prompts.system_prompt, user_prompt=prompts.user_prompt)
-            validation = validate_response(answer, prompts.source_ids)
+            validation = validate_response(answer, prompts.source_ids, language=language)
             if not validation.valid:
                 return finish("error", _MESSAGES[language]["error"])
 

@@ -24,7 +24,7 @@ def demo_retriever(query, language, top_k=5):
 
 class DemoClient:
     def generate(self, *, system_prompt, user_prompt):
-        return "Réponse fictive de démonstration [fiction_001]."
+        return "Voici une réponse fictive de démonstration [fiction_001]."
 
 
 def main():
