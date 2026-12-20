@@ -26,6 +26,8 @@ _MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 _HYPHEN_BREAK_RE = re.compile(r"(\w)-\n(\w)")
 # Diacritiques arabes (tashkeel) et tatweel pour la clé de déduplication uniquement.
 _AR_DIACRITICS_RE = re.compile(r"[\u064b-\u065f\u0670\u0640]")
+# Codes de brochure internes du CDC (ex: CS247815-B MLS310914-French)
+_CDC_CODE_RE = re.compile(r"^CS\d+-[A-Z]\s+MLS\d+-(French|Arabic|English)\s*$", re.MULTILINE)
 
 
 def normalize_text(text: str) -> str:
@@ -39,6 +41,7 @@ def normalize_text(text: str) -> str:
     lines = [_MULTI_SPACE_RE.sub(" ", line).strip() for line in text.split("\n")]
     text = "\n".join(line for line in lines if line)
     text = _MULTI_NEWLINE_RE.sub("\n\n", text)
+    text = _CDC_CODE_RE.sub("", text)
     return text.strip()
 
 
