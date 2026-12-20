@@ -4,7 +4,7 @@ from dataclasses import replace
 from unittest.mock import patch
 
 from src.common.config import load_settings
-from src.llm.base import LLMClient, LLMConfigurationError, LLMUnavailableError
+from src.llm.base import LLMClient, LLMConfigurationError
 from src.llm.factory import create_llm
 
 
@@ -43,11 +43,6 @@ class FactoryTests(unittest.TestCase):
         with patch("src.llm.factory.load_settings", return_value=self.settings) as loader:
             create_llm()
         loader.assert_called_once_with()
-
-    def test_medgemma_not_implemented_yet(self):
-        client = create_llm(replace(self.settings, provider="medgemma"))
-        with self.assertRaises(LLMUnavailableError):
-            client.generate(system_prompt="test", user_prompt="fictional")
 
     def test_fake_implements_protocol(self):
         client = FakeClient()
