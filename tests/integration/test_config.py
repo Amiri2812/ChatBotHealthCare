@@ -11,7 +11,7 @@ class ConfigTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         for name in ("config.yaml", "params.yaml"):
             shutil.copyfile(PROJECT_ROOT / name, self.root / name)
 
