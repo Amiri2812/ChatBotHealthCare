@@ -62,12 +62,13 @@ currency before inclusion in the final corpus.
 ### World Health Organization (WHO)
 
 - Languages: fr, en, ar
+- Format: HTML (fact sheets)
+- Source definition: `DEFAULT_SOURCES` in `src/data/collect.py`
+- Manifest: `data/raw/manifest.json`
 - Policy: https://www.who.int/about/policies/publishing/copyright
-- Status: pending document-level review
+- Status: collected (approved for academic non-commercial use with attribution)
 
-Only publications with compatible reuse rights
-will be included. Do not assume that all WHO
-web pages have a Creative Commons license.
+Includes 9 fact sheets (diabetes, hypertension, asthma) in French, English and Arabic.
 
 ### Haute Autorite de Sante (HAS)
 

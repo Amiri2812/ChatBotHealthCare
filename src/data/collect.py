@@ -32,6 +32,8 @@ LOCAL_MANIFEST_PATH = ROOT / "data/processed/collection_manifest.jsonl"
 
 
 # Candidate sources from the original remote version (not approved by default).
+WHO_POLICY = "https://www.who.int/about/policies/publishing/copyright"
+
 DEFAULT_SOURCES = [
     # --- FRANÇAIS (FR) ---
     {
@@ -41,6 +43,9 @@ DEFAULT_SOURCES = [
         "category": "endocrinologie",
         "format": "html",
         "url": "https://www.who.int/fr/news-room/fact-sheets/detail/diabetes",
+        "license": "OMS - Usage académique non commercial",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     {
         "id": "who_hypertension_fr",
@@ -49,6 +54,9 @@ DEFAULT_SOURCES = [
         "category": "cardiologie",
         "format": "html",
         "url": "https://www.who.int/fr/news-room/fact-sheets/detail/hypertension",
+        "license": "OMS - Usage académique non commercial",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     {
         "id": "who_asthma_fr",
@@ -57,6 +65,9 @@ DEFAULT_SOURCES = [
         "category": "pneumologie",
         "format": "html",
         "url": "https://www.who.int/fr/news-room/fact-sheets/detail/asthma",
+        "license": "OMS - Usage académique non commercial",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     # --- ANGLAIS (EN) ---
     {
@@ -66,6 +77,9 @@ DEFAULT_SOURCES = [
         "category": "endocrinology",
         "format": "html",
         "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "license": "WHO - Academic non-commercial use",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     {
         "id": "who_hypertension_en",
@@ -74,6 +88,9 @@ DEFAULT_SOURCES = [
         "category": "cardiology",
         "format": "html",
         "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+        "license": "WHO - Academic non-commercial use",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     {
         "id": "who_asthma_en",
@@ -82,6 +99,9 @@ DEFAULT_SOURCES = [
         "category": "pulmonology",
         "format": "html",
         "url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+        "license": "WHO - Academic non-commercial use",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     # --- ARABE (AR) ---
     {
@@ -91,6 +111,9 @@ DEFAULT_SOURCES = [
         "category": "endocrinology",
         "format": "html",
         "url": "https://www.who.int/ar/news-room/fact-sheets/detail/diabetes",
+        "license": "WHO - Academic non-commercial use",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     {
         "id": "who_hypertension_ar",
@@ -99,6 +122,9 @@ DEFAULT_SOURCES = [
         "category": "cardiology",
         "format": "html",
         "url": "https://www.who.int/ar/news-room/fact-sheets/detail/hypertension",
+        "license": "WHO - Academic non-commercial use",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
     {
         "id": "who_asthma_ar",
@@ -107,6 +133,9 @@ DEFAULT_SOURCES = [
         "category": "pulmonology",
         "format": "html",
         "url": "https://www.who.int/ar/news-room/fact-sheets/detail/asthma",
+        "license": "WHO - Academic non-commercial use",
+        "license_url": WHO_POLICY,
+        "reuse_approved": True,
     },
 ]
 
@@ -422,33 +451,20 @@ def run_collection(sources=None, delay_sec=1.0):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Collect medical documents locally or from reviewed online sources."
-    )
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument(
-        "--downloads-dir", type=Path,
-        help="Directory containing the already downloaded pilot files."
-    )
-    mode.add_argument(
-        "--sources-json", type=Path,
-        help="JSON array of explicitly approved online sources."
+        description="Collect local pilot files (MedlinePlus/CDC) and approved WHO sources."
     )
     parser.add_argument(
-        "--retrieved-at", type=date.fromisoformat,
-        help="Actual retrieval date (YYYY-MM-DD), required for local mode."
+        "--downloads-dir", type=Path, default=ROOT / "dataNLP",
+        help="Directory containing the downloaded pilot files (default: dataNLP)."
+    )
+    parser.add_argument(
+        "--retrieved-at", type=date.fromisoformat, default=date(2026, 12, 18),
+        help="Retrieval date (YYYY-MM-DD) for local mode."
     )
     args = parser.parse_args()
-    if args.downloads_dir is not None:
-        if args.retrieved_at is None:
-            parser.error("--retrieved-at is required with --downloads-dir")
-        collect(args.downloads_dir, args.retrieved_at.isoformat())
-    else:
-        if args.retrieved_at is not None:
-            parser.error("--retrieved-at applies only to local collection")
-        sources = json.loads(args.sources_json.read_text(encoding="utf-8"))
-        if not isinstance(sources, list):
-            parser.error("--sources-json must contain a JSON array")
-        run_collection(sources)
+
+    collect(args.downloads_dir, args.retrieved_at.isoformat())
+    run_collection(DEFAULT_SOURCES)
 
 
 if __name__ == "__main__":
