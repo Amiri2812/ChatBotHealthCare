@@ -114,9 +114,11 @@ class ConversationPipeline:
             return local.ollama_model
         return self.settings.medgemma_model
 
-    def generate(self, message: str, session_id: str) -> ChatResponse:
+    def generate(self, message: str, session_id: str, *, preferred_language=None) -> ChatResponse:
         start = perf_counter()
-        language = guess_language(message) if isinstance(message, str) else "fr"
+        if preferred_language is not None and preferred_language not in ("fr", "en", "ar"):
+            raise ValueError("Unsupported language")
+        language = preferred_language or (guess_language(message) if isinstance(message, str) else "fr")
         intent = "unknown"
         safe_id = session_id if isinstance(session_id, str) and _SESSION_ID.fullmatch(session_id) else ""
 
@@ -144,7 +146,7 @@ class ConversationPipeline:
                 return finish("out_of_scope", _MESSAGES[language]["scope"])
 
             nlp = analyze_question(message, analyzer=self.analyzer)
-            language = nlp["language"]
+            language = preferred_language or nlp["language"]
             raw_intent = nlp["intent"]
             intent = raw_intent if _INTENT.fullmatch(raw_intent) else "unknown"
             decision = assess_safety(message, language, nlp)
