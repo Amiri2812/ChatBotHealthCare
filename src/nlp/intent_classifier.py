@@ -11,6 +11,7 @@ from sklearn.metrics import (
 )
 
 from src.nlp.vectorization import TextVectorizer
+from src.nlp.preprocessing import preprocess_text
 
 
 class IntentClassifier:
@@ -31,7 +32,7 @@ class IntentClassifier:
         texts: Iterable[str],
         labels: Iterable[str],
     ) -> "IntentClassifier":
-        """Train the classifier using training texts and labels."""
+        """Train the classifier using preprocessed texts and labels."""
 
         texts = list(texts)
         labels = list(labels)
@@ -42,10 +43,18 @@ class IntentClassifier:
         if len(texts) != len(labels):
             raise ValueError("Texts and labels must have the same length.")
 
+        if any(not isinstance(text, str) or not text.strip() for text in texts):
+            raise ValueError("Every text must be a non-empty string.")
+
         if any(not isinstance(label, str) or not label.strip() for label in labels):
             raise ValueError("Every label must be a non-empty string.")
 
-        features = self.vectorizer.fit_transform(texts)
+        # Preprocess texts before vectorization and training.
+        processed_texts = [
+            preprocess_text(text) for text in texts
+        ]
+
+        features = self.vectorizer.fit_transform(processed_texts)
         self.model.fit(features, labels)
 
         self.is_fitted = True
@@ -56,7 +65,20 @@ class IntentClassifier:
 
         self._check_fitted()
 
-        features = self.vectorizer.transform(texts)
+        texts = list(texts)
+
+        if not texts:
+            raise ValueError("Texts cannot be empty.")
+
+        if any(not isinstance(text, str) or not text.strip() for text in texts):
+            raise ValueError("Every text must be a non-empty string.")
+
+        # Apply the same preprocessing used during training.
+        processed_texts = [
+            preprocess_text(text) for text in texts
+        ]
+
+        features = self.vectorizer.transform(processed_texts)
         return self.model.predict(features).tolist()
 
     def predict_one(self, text: str) -> dict:
@@ -67,7 +89,10 @@ class IntentClassifier:
         if not isinstance(text, str) or not text.strip():
             raise ValueError("Text must be a non-empty string.")
 
-        features = self.vectorizer.transform([text])
+        # Preprocess the input before prediction.
+        processed_text = preprocess_text(text)
+
+        features = self.vectorizer.transform([processed_text])
 
         probabilities = self.model.predict_proba(features)[0]
         best_index = probabilities.argmax()
