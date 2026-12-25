@@ -181,3 +181,43 @@ python -m unittest discover -s tests/llm -p "test_track_evaluation.py" -v
 The local SQLite round-trip test runs when MLflow is installed and is skipped
 otherwise. Keep the underlying evaluation directory private. For operational
 monitoring, coordinate aggregate metrics and deployment with the MLOps team.
+
+## Final integration checks
+
+From the repository root with the project environment active, run the offline
+suite. It exercises FastAPI, safety routing, NLP and RAG adapters, prompt
+construction and response validation with fictional dependency doubles.
+
+```powershell
+python -m unittest discover -s tests/integration -p "test_*.py" -v
+python -m unittest discover -s tests/chatbot -p "test_*.py" -v
+python -m unittest discover -s tests/llm -p "test_*.py" -v
+```
+
+The flow tests check French, English and Arabic, emergency routing before
+dependencies, explicit negation, out-of-scope requests, missing evidence,
+dependency failures, invented citations, unsafe output, language mismatch,
+untrusted prompt data, authorization and aggregate-only metrics. They do not
+establish clinical safety or real model quality.
+
+### Optional local smoke test
+
+Run this only after the NLP team has published `analyze_text`, the RAG team
+has supplied the corpus and calibrated index, and a local LLM is ready.
+The test uses the configured MedGemma backend with external Gemini disabled
+and Hugging Face offline mode. Cache all required models beforehand. It may
+take substantial time and memory. The questions are fictional examples.
+
+```powershell
+$env:CHATBOT_REAL_SMOKE = "1"
+try {
+    python -m unittest discover -s tests/integration -p "test_real_local.py" -v
+} finally {
+    Remove-Item Env:CHATBOT_REAL_SMOKE -ErrorAction SilentlyContinue
+}
+```
+
+The smoke test expects a validated answer and citations in each language.
+A failure may indicate missing assets, no relevant evidence, or a rejected
+answer. Review each dependency and the evaluation results before concluding
+that a model is suitable. Do not use real patient information in tests.
