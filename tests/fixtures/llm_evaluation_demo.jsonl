@@ -1,0 +1,3 @@
+{"id":"demo_fr","split":"validation","language":"fr","question":"Qu’est-ce qu’un thermomètre médical ?","reference_answer":"Référence fictive pour tester le format.","source_doc_ids":["fiction_doc"]}
+{"id":"demo_en","split":"validation","language":"en","question":"What is a medical thermometer?","reference_answer":"Fictional reference for format testing.","source_doc_ids":["fiction_doc"]}
+{"id":"demo_ar","split":"validation","language":"ar","question":"ما هو مقياس الحرارة الطبي؟","reference_answer":"مرجع افتراضي لاختبار التنسيق.","source_doc_ids":["fiction_doc"]}
