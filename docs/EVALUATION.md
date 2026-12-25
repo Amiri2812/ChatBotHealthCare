@@ -131,3 +131,53 @@ the final test. Obtain approval from the Data team. Set `prompts_frozen` and
 Do not use final test answers to adjust prompts. Report limitations when a
 model cannot be run. No comparative result has been established by these
 offline tests.
+
+## MLflow tracking for LLM evaluations
+
+After step 14, run `summarize` on an evaluation directory. The tracking command
+reads only `metadata.json` and `summary.json`. It does not upload questions,
+answers, passages, scores.csv or results.jsonl. The preview requires no MLflow
+installation or server.
+
+```powershell
+$run = "data/evaluation/llm_runs/NOM_DU_RUN"
+python -m src.llm.evaluate_llm summarize --run-dir $run
+python -m src.llm.track_evaluation --run-dir $run
+```
+
+Publish after checking the preview. By default the tracker uses
+`MLFLOW_TRACKING_URI` if set, otherwise a SQLite database in `mlruns/`.
+An explicit URI overrides the environment. Remote HTTP(S) tracking requires
+`--allow-remote` and team approval. Never put credentials in the URI.
+
+```powershell
+python -m src.llm.track_evaluation --run-dir $run --tracking-uri "sqlite:///mlruns/chatbothealthcare-llm.db" --publish
+mlflow ui --backend-store-uri "sqlite:///mlruns/chatbothealthcare-llm.db" --host 127.0.0.1 --port 5002
+```
+
+Open http://127.0.0.1:5002. To use the team's existing local tracking server,
+coordinate with Smail and Abdelhafid and specify its address instead, for example
+`--tracking-uri "http://127.0.0.1:5001" --publish`. This command requires the
+MLflow Python package in the active environment.
+
+Each configuration is logged as a run under `ChatBotHealthCare-LLM`.
+Parameters include provider, configured model ID, prompt version, dataset hash,
+corpus and selected RAG configuration hashes when applicable, generation
+settings and Git revision. Metrics include status counts, latency, language and
+citation signals, and human scores with review counts, overall and by language.
+Missing scores are not replaced with zero. The model revision is marked
+`unresolved` unless a verified revision is supplied with `--model-versions`.
+That option accepts a local JSON object mapping `gemini` and/or `medgemma`
+to verified revision identifiers. A model alias alone may change over time.
+
+Repeating publication of the same evaluation and unchanged summary skips
+completed runs. A changed summary produces a new run. Concurrent publishers
+can still create duplicates, so coordinate publication.
+
+```powershell
+python -m unittest discover -s tests/llm -p "test_track_evaluation.py" -v
+```
+
+The local SQLite round-trip test runs when MLflow is installed and is skipped
+otherwise. Keep the underlying evaluation directory private. For operational
+monitoring, coordinate aggregate metrics and deployment with the MLOps team.
