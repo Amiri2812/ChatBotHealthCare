@@ -16,6 +16,7 @@ tqdm
 beautifulsoup4
 lxml
 pypdf
+PyMuPDF
 
 # --- Abdo & Douae: RAG and Information Retrieval ---
 sentence-transformers
