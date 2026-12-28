@@ -1,19 +1,35 @@
 services:
-  mlflow:
-    image: ghcr.io/mlflow/mlflow:latest
-    ports:
-      - "5001:5000"
-    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root /mlflow/artifacts
+  backend:
+    build: .
+    image: chatbot-healthcare
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      - CHAT_METRICS_TOKEN=${CHAT_METRICS_TOKEN:-}
     volumes:
-      - ./mlflow_data:/mlflow
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts
 
   frontend:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "8501:8501"
+    image: chatbot-healthcare
+    command: python -m streamlit run frontend/app.py --server.port=8501 --server.address=0.0.0.0
+    ports: ["127.0.0.1:8501:8501"]
     environment:
       - BACKEND_URL=http://backend:8000
-    depends_on:
-      - mlflow
+    depends_on: [backend]
+
+  dashboard:
+    image: chatbot-healthcare
+    command: python -m streamlit run src/monitoring/dashboard.py --server.port=8502 --server.address=0.0.0.0
+    ports: ["127.0.0.1:8502:8502"]
+    environment:
+      - BACKEND_URL=http://backend:8000
+      - CHAT_METRICS_TOKEN=${CHAT_METRICS_TOKEN:-}
+    depends_on: [backend]
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artifacts
+    ports: ["127.0.0.1:5001:5000"]
+    volumes:
+      - ./mlflow_data:/mlflow
