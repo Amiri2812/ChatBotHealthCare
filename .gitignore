@@ -80,3 +80,4 @@ artifacts/vectorstore/*
 # OS
 .DS_Store
 Thumbs.dbmlflow_data/
+mlflow_data/

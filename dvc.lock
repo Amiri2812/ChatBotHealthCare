@@ -1,0 +1,39 @@
+schema: '2.0'
+stages:
+  generate_intents:
+    cmd: python data/nlp/generate_intents.py
+    deps:
+    - path: data/nlp/generate_intents.py
+      hash: md5
+      md5: 27f3a056e8b4b52d33314c24c7cef534
+      size: 37433
+    outs:
+    - path: data/nlp/intents.csv
+      hash: md5
+      md5: 489ba848ff470a9e2dfc1b7af9009d72
+      size: 327288
+  train_intent:
+    cmd: python -m src.training.train_intent
+    deps:
+    - path: data/nlp/intents.csv
+      hash: md5
+      md5: 489ba848ff470a9e2dfc1b7af9009d72
+      size: 327288
+    - path: src/nlp
+      hash: md5
+      md5: 530ce61b9cbb9519d681a7565d26cfe0.dir
+      size: 33952
+      nfiles: 13
+    - path: src/training/train_intent.py
+      hash: md5
+      md5: 793f6cdb068a338a01c9186c89e3a285
+      size: 5009
+    outs:
+    - path: models/intent/evaluation.json
+      hash: md5
+      md5: 7151a212f066c53863b3a5f893aabd7f
+      size: 1346
+    - path: models/intent/intent_classifier.joblib
+      hash: md5
+      md5: 0956cd9897aa9f51ce1c6aa0d42fe6af
+      size: 554256

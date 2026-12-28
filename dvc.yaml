@@ -1,0 +1,19 @@
+stages:
+  generate_intents:
+    cmd: python data/nlp/generate_intents.py
+    deps:
+      - data/nlp/generate_intents.py
+    outs:
+      - data/nlp/intents.csv
+
+  train_intent:
+    cmd: python -m src.training.train_intent
+    deps:
+      - data/nlp/intents.csv
+      - src/nlp
+      - src/training/train_intent.py
+    outs:
+      - models/intent/intent_classifier.joblib
+    metrics:
+      - models/intent/evaluation.json:
+          cache: false

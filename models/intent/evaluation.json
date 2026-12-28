@@ -1,0 +1,45 @@
+{
+    "model": "TF-IDF + Logistic Regression",
+    "dataset": "data/nlp/intents.csv",
+    "random_state": 42,
+    "train_examples": 2142,
+    "test_examples": 558,
+    "train_groups": 168,
+    "test_groups": 42,
+    "metrics": {
+        "accuracy": 0.992831541218638,
+        "precision": 0.9903206485173699,
+        "recall": 0.9944444444444444,
+        "f1_score": 0.9923024953007855
+    },
+    "language_metrics": {
+        "ar": {
+            "examples": 186,
+            "metrics": {
+                "accuracy": 0.989247311827957,
+                "precision": 0.9861619861619862,
+                "recall": 0.9907407407407407,
+                "f1_score": 0.988113286434907
+            }
+        },
+        "en": {
+            "examples": 186,
+            "metrics": {
+                "accuracy": 0.9946236559139785,
+                "precision": 0.9914529914529915,
+                "recall": 0.9962962962962963,
+                "f1_score": 0.9936723163841807
+            }
+        },
+        "fr": {
+            "examples": 186,
+            "metrics": {
+                "accuracy": 0.9946236559139785,
+                "precision": 0.9947089947089948,
+                "recall": 0.9962962962962963,
+                "f1_score": 0.9954067337283542
+            }
+        }
+    },
+    "dataset_status": "synthetic_provisional_human_review_pending"
+}
