@@ -1,1 +1,17 @@
-[class*="st-key-rtl_"] { direction: rtl; text-align: right; }
+.block-container { max-width: 760px; padding-top: 3rem; }
+[data-testid="stApp"] {
+    background: linear-gradient(160deg, #0F3D3E 0%, #0B1F2A 50%, #102A4C 100%);
+    background-attachment: fixed;
+}
+[data-testid="stHeader"], [data-testid="stBottom"] > div { background: transparent; }
+[data-testid="stChatMessage"] { background: #123342; border-radius: 14px; padding: 0.9rem 1rem; }
+[class*="st-key-msg_ok_"], [class*="st-key-msg_warn_"], [class*="st-key-msg_danger_"] {
+    border-inline-start: 4px solid; padding-inline-start: 0.9rem;
+}
+[class*="st-key-msg_ok_"] { border-color: #34D399; }
+[class*="st-key-msg_warn_"] { border-color: #FBBF24; }
+[class*="st-key-msg_danger_"] { border-color: #F87171; }
+[class*="_rtl_"] { direction: rtl; text-align: right; }
+.stButton button { border-radius: 16px; min-height: 4rem; }
+
+[data-testid="stSidebar"] .stButton button { min-height: 2.5rem; }

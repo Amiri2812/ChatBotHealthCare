@@ -54,3 +54,34 @@ TEXTS = {
         "unavailable": "الخدمة غير متاحة حاليا. حاول لاحقا.",
     },
 }
+
+_EXTRA = {
+    "fr": ("Des réponses générales en français, anglais et arabe, avec leurs sources.",
+           ["Quels sont les symptômes du diabète ?", "Comment prévenir l'hypertension ?", "Qu'est-ce que l'asthme ?"]),
+    "en": ("General answers in French, English and Arabic, with their sources.",
+           ["What are the symptoms of diabetes?", "How can hypertension be prevented?", "What is asthma?"]),
+    "ar": ("إجابات عامة بالفرنسية والإنجليزية والعربية مع مصادرها.",
+           ["ما هي أعراض مرض السكري؟", "كيف يمكن الوقاية من ارتفاع ضغط الدم؟", "ما هو الربو؟"]),
+}
+for _language, (_intro, _examples) in _EXTRA.items():
+    TEXTS[_language].update(intro=_intro, examples=_examples)
+
+_PULSE = {
+    "fr": ("Le Pouls", "Sources citées",
+           [("🩸 Diabète", "Quels sont les symptômes du diabète ?"),
+            ("❤️ Cœur", "Comment protéger son cœur ?"),
+            ("🫁 Respiration", "Qu'est-ce que l'asthme ?"),
+            ("🥗 Nutrition", "Qu'est-ce qu'une alimentation équilibrée ?")]),
+    "en": ("The Pulse", "Sources cited",
+           [("🩸 Diabetes", "What are the symptoms of diabetes?"),
+            ("❤️ Heart", "How can I protect my heart?"),
+            ("🫁 Breathing", "What is asthma?"),
+            ("🥗 Nutrition", "What is a balanced diet?")]),
+    "ar": ("النبض", "إجابة مدعومة بمصادر",
+           [("🩸 السكري", "ما هي أعراض مرض السكري؟"),
+            ("❤️ القلب", "كيف أحمي قلبي؟"),
+            ("🫁 التنفس", "ما هو الربو؟"),
+            ("🥗 التغذية", "ما هو النظام الغذائي المتوازن؟")]),
+}
+for _language, (_name, _verified, _topics) in _PULSE.items():
+    TEXTS[_language].update(name=_name, verified=_verified, topics=_topics)

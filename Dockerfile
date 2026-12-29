@@ -7,3 +7,5 @@ COPY app/ app/
 COPY src/ src/
 COPY frontend/ frontend/
 COPY config.yaml params.yaml ./
+
+COPY .streamlit/ .streamlit/

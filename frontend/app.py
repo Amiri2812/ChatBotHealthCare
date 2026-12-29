@@ -3,13 +3,14 @@ from pathlib import Path
 import streamlit as st
 
 import api_client
-from components import show_message
+from components import LOGO, pulse, show_message
 from translations import TEXTS
 
 LANGUAGES = {None: "Auto", "fr": "Français", "en": "English", "ar": "العربية"}
 
-st.set_page_config(page_title="ChatBot HealthCare", page_icon="🩺")
-css = Path(__file__).parent / "assets" / "style.css"
+st.set_page_config(page_title="ChatBot HealthCare", page_icon=LOGO)
+assets = Path(__file__).parent / "assets"
+css = assets / "style.css"
 st.markdown(f"<style>{css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 state = st.session_state
@@ -27,6 +28,8 @@ def reset():
     state.messages = []
 
 
+st.logo(LOGO, size="large")
+
 with st.sidebar:
     language = st.selectbox("Langue / Language / اللغة", list(LANGUAGES),
                             format_func=LANGUAGES.get)
@@ -36,7 +39,14 @@ with st.sidebar:
     remember = st.toggle(texts["remember"], key="remember", on_change=reset)
     st.button(texts["new"], on_click=reset)
 
-st.title(texts["title"])
+if ui == "ar":  # Toute la page de droite à gauche.
+    st.markdown('<style>[data-testid="stMain"], [data-testid="stSidebarContent"] '
+                '{direction: rtl; text-align: right;}</style>', unsafe_allow_html=True)
+
+header = st.empty()
+header.markdown(pulse(), unsafe_allow_html=True)
+st.title(texts["name"])
+st.markdown(texts["intro"])
 st.caption(texts["disclaimer"])
 
 for index, message in enumerate(state.messages):
@@ -56,13 +66,23 @@ def ask(question):
             state.session = None
 
 
-if question := st.chat_input(texts["placeholder"], max_chars=8000):
+selected = None
+if not state.messages:
+    columns = st.columns(2)
+    for i, (label, example) in enumerate(texts["topics"]):
+        if columns[i % 2].button(label, help=example, width="stretch"):
+            selected = example
+
+typed = st.chat_input(texts["placeholder"], max_chars=8000)
+if question := typed or selected:
     user_message = {"role": "user", "content": question, "language": ui}
     show_message(user_message, len(state.messages))
+    header.markdown(pulse(fast=True), unsafe_allow_html=True)
     try:
         with st.spinner(texts["loading"]):
             reply = ask(question)
     except api_client.ApiError as error:
+        header.markdown(pulse(), unsafe_allow_html=True)
         st.error(texts[error.code])
     else:
         user_message["language"] = reply["language"]
