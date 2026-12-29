@@ -21,4 +21,4 @@ jobs:
       # Version CPU de torch : bien plus légère sur GitHub.
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -q --import-mode=importlib
