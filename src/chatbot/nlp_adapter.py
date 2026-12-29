@@ -13,7 +13,7 @@ class NLPContractError(NLPUnavailableError):
 
 def analyze_question(
     text: str, *, analyzer: Callable[[str], dict] | None = None,
-    min_confidence: float = 0.6,
+    min_confidence: float = 0.5,
 ) -> dict:
     """Validate the NLP output and mark uncertain intents as unknown.
 
