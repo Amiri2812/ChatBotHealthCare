@@ -1,6 +1,6 @@
 {
     "model": "TF-IDF + Logistic Regression",
-    "dataset": "data/nlp/intents.csv",
+    "dataset": "data\\nlp\\intents.csv",
     "random_state": 42,
     "train_examples": 2142,
     "test_examples": 558,
